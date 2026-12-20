@@ -1,0 +1,5 @@
+{"type":"message","role":"user","content":[{"type":"input_text","text":"hello"}],"sessionId":"wb-demo"}
+{"type":"message","role":"assistant","status":"incomplete","providerData":{"error":{"message":"404 Model \"gpt-6sol\" is not supported"}},"sessionId":"wb-demo"}
+{"type":"permission_request","toolName":"Bash","reason":"执行 npm install","id":"wb-approval-1","sessionId":"wb-demo"}
+{"type":"function_call_result","callId":"c1","name":"Bash","sessionId":"wb-demo"}
+{"type":"acp-terminal-state","stopReason":"end_turn","timestamp":1797690030000,"cwd":"/Users/<you>/WorkBuddy/demo"}

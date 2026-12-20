@@ -1,0 +1,157 @@
+{
+  "config_version": 1,
+  "bark": {
+    "server": "https://api.day.app",
+    "device_key": "",
+    "group": "agent-alert",
+    "sound": "",
+    "waiting_time_sensitive": true,
+    "request_timeout_seconds": 10,
+    "max_retries": 3,
+    "retry_base_seconds": 1.0,
+    "allow_insecure_localhost": false,
+    "proxy": ""
+  },
+  "agents": {
+    "codex": {
+      "enabled": true,
+      "events": {
+        "error": true,
+        "waiting": true,
+        "done": false
+      },
+      "paths": {
+        "sessions_dirs": [
+          "~/.codex/sessions",
+          "~/.codex/archived_sessions"
+        ],
+        "desktop_logs_dir": "~/Library/Logs/com.openai.codex"
+      },
+      "recent_days": 7,
+      "custom_rules": []
+    },
+    "trae": {
+      "enabled": true,
+      "events": {
+        "error": true,
+        "waiting": true,
+        "done": false
+      },
+      "paths": {
+        "logs_dir": "~/Library/Application Support/Trae CN/logs"
+      },
+      "recent_days": 7,
+      "custom_rules": []
+    },
+    "dsh": {
+      "enabled": true,
+      "events": {
+        "error": true,
+        "waiting": true,
+        "done": false
+      },
+      "paths": {
+        "sessions_dir": "~/.dsh/sessions"
+      },
+      "recent_days": 14,
+      "custom_rules": []
+    },
+    "workbuddy": {
+      "enabled": true,
+      "events": {
+        "error": true,
+        "waiting": false,
+        "done": false
+      },
+      "paths": {
+        "projects_dirs": [
+          "~/.workbuddy/projects",
+          "~/.workbuddy-ai/projects"
+        ]
+      },
+      "recent_days": 14,
+      "custom_rules": []
+    }
+  },
+  "rules": {
+    "codex": {
+      "error": [
+        "\"type\"\\s*:\\s*\"task_complete\".*\"error\"\\s*:\\s*\\{"
+      ],
+      "waiting": [
+        "\"type\"\\s*:\\s*\"exec_approval_request\"",
+        "\"type\"\\s*:\\s*\"apply_patch_approval_request\"",
+        "\"type\"\\s*:\\s*\"request_permissions\"",
+        "Received server request.*item/(?:commandExecution|fileChange|permissions)/requestApproval"
+      ],
+      "waiting_clear": [
+        "Sending server response.*method=item/(?:commandExecution|fileChange|permissions)/requestApproval",
+        "\"type\"\\s*:\\s*\"(?:exec_command_begin|patch_apply_begin|task_complete|turn_aborted)\""
+      ],
+      "done": [
+        "\"type\"\\s*:\\s*\"task_complete\".*\"error\"\\s*:\\s*null"
+      ]
+    },
+    "trae": {
+      "error": [
+        "cn_session_usage_tail.*\"action\"\\s*:\\s*\"request_fail\".*\"reason\"\\s*:\\s*\"(?:empty_result|error|failed|timeout|network_error)\""
+      ],
+      "waiting": [
+        "\\[MessageInput\\]\\[input-bar-state\\].*\"hasAnyConfirmModal\"\\s*:\\s*true"
+      ],
+      "waiting_clear": [
+        "\\[MessageInput\\]\\[input-bar-state\\].*\"hasAnyConfirmModal\"\\s*:\\s*false"
+      ],
+      "done": []
+    },
+    "dsh": {
+      "error": [
+        "\"type\"\\s*:\\s*\"turn/end\".*\"kind\"\\s*:\\s*\"error\""
+      ],
+      "waiting": [
+        "\"type\"\\s*:\\s*\"approval/asked\""
+      ],
+      "waiting_clear": [
+        "\"type\"\\s*:\\s*\"turn/end\"",
+        "\"type\"\\s*:\\s*\"approval/decided\""
+      ],
+      "done": [
+        "\"type\"\\s*:\\s*\"turn/end\".*\"kind\"\\s*:\\s*\"completed\""
+      ]
+    },
+    "workbuddy": {
+      "error": [
+        "\"type\"\\s*:\\s*\"acp-terminal-state\".*\"stopReason\"\\s*:\\s*\"error\"",
+        "\"providerData\"\\s*:\\s*\\{.*\"error\"\\s*:"
+      ],
+      "waiting": [
+        "\"type\"\\s*:\\s*\"(?:permission_request|permission-request|permissionRequest|permission/request|acp-permission-request|acp-permission-requested)\""
+      ],
+      "waiting_clear": [
+        "\"type\"\\s*:\\s*\"(?:message|function_call|function_call_result|acp-terminal-state)\""
+      ],
+      "done": [
+        "\"type\"\\s*:\\s*\"acp-terminal-state\".*\"stopReason\"\\s*:\\s*\"end_turn\""
+      ]
+    }
+  },
+  "dedup": {
+    "cooldown_seconds": 300,
+    "storm_window_seconds": 300,
+    "error_debounce_seconds": 3,
+    "done_debounce_seconds": 1
+  },
+  "quiet_hours": {
+    "enabled": false,
+    "start": "23:30",
+    "end": "07:00",
+    "mode": "waiting_only"
+  },
+  "poll_interval_seconds": 2.0,
+  "safety_poll_seconds": 30.0,
+  "state_dir": "~/.local/state/agent-bark-alert",
+  "log_file": "~/Library/Logs/agent-bark-alert/agent-bark-alert.log",
+  "record_pushes": true,
+  "zstd_path": "",
+  "max_file_bytes": 52428800
+}

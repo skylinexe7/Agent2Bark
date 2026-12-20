@@ -1,0 +1,2 @@
+2026-12-20T00:00:00.000+08:00 [info] [trae-chat-core] [MessageInput][input-bar-state] {"sessionId":"trae-session-1","appType":"lite","showInputBar":false,"hasAnyConfirmModal":true}
+2026-12-20T00:00:10.000+08:00 [info] [ai-chat][ai-chat][☕] event:  cn_session_usage_tail ; params:  {"action":"request_fail","session_id":"trae-session-1","user_message_id":"u1","agent_message_id":"a1","reason":"empty_result","source":"hover"}

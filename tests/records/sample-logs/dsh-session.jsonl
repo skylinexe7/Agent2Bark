@@ -1,0 +1,2 @@
+{"type": "approval/asked", "seq": 30, "time": 1797690000000, "data": {"id": "approval-1", "toolName": "bash", "reason": "执行 npm install"}}
+{"type": "turn/end", "seq": 40, "time": 1797690010000, "data": {"turn": 1, "reason": {"kind": "error", "error": {"code": "LLM_ERROR", "message": "API 返回 503，任务已停止"}}}}

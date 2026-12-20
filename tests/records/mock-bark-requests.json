@@ -1,0 +1,125 @@
+[
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[Codex] 等待授权",
+      "body": "正在请求执行命令：npm install",
+      "group": "agent-alert",
+      "level": "timeSensitive"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "178",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[Trae] 等待授权",
+      "body": "有任务在等你确认，回去看一眼",
+      "group": "agent-alert",
+      "level": "timeSensitive"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "181",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[DSH] 等待授权",
+      "body": "正在请求授权：bash（执行 npm install）",
+      "group": "agent-alert",
+      "level": "timeSensitive"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "187",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[Codex] 任务报错",
+      "body": "unexpected status 503 Service Unavailable, url: https://api.example.invalid/v1/responses",
+      "group": "agent-alert"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "202",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[Trae] 任务报错",
+      "body": "5 分钟内已报错 3 次：任务没有返回结果，已停止",
+      "group": "agent-alert"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "178",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[DSH] 任务报错",
+      "body": "API 返回 503，任务已停止",
+      "group": "agent-alert"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "144",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  },
+  {
+    "path": "/push",
+    "payload": {
+      "title": "[Trae] 等待授权",
+      "body": "有任务在等你确认，回去看一眼",
+      "group": "agent-alert",
+      "level": "timeSensitive"
+    },
+    "headers": {
+      "Accept-Encoding": "identity",
+      "Content-Length": "181",
+      "Host": "127.0.0.1:54839",
+      "Content-Type": "application/json; charset=utf-8",
+      "Accept": "application/json",
+      "User-Agent": "agent-bark-alert/1.0",
+      "Connection": "close"
+    }
+  }
+]
